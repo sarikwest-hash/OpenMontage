@@ -1,0 +1,13 @@
+{
+  "episode": "mars_jump",
+  "voice": "en-us-ryan-high",
+  "length_scale": 1.05,
+  "gap_seconds": 0.45,
+  "lines": [
+    {"id": "intro", "speaker": "narrator", "text": "This is Mars. Its gravity is only thirty-eight percent of Earth's."},
+    {"id": "question", "speaker": "narrator", "text": "So what happens if Orbi jumps with exactly the same leg power?"},
+    {"id": "earth", "speaker": "narrator", "text": "On Earth, that push lifts Orbi about half a meter."},
+    {"id": "mars", "speaker": "narrator", "text": "On Mars, the very same push sends it over one point three meters high, and keeps it in the air two and a half times longer."},
+    {"id": "outro", "speaker": "narrator", "text": "Same legs. Different planet."}
+  ]
+}

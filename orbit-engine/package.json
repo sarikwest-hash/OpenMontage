@@ -1,0 +1,28 @@
+{
+  "name": "openmontage-orbit-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Code-only 2D-in-3D cartoon engine for Mind Orbit: flat illustrated characters in a three.js world, moving camera, real physics.",
+  "scripts": {
+    "studio": "npx remotion studio src/index.ts",
+    "voice": "python3 scripts/voice.py",
+    "render:sample": "npx remotion render src/index.ts MarsJumpSample out/mars-jump-sample.mp4 --gl=angle",
+    "still": "npx remotion still src/index.ts MarsJumpSample out/still.png --gl=angle",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/cli": "4.0.484",
+    "@remotion/media": "^4.0.484",
+    "@remotion/three": "4.0.484",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.484",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.6.0"
+  }
+}
