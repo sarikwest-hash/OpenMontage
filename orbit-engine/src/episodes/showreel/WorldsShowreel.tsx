@@ -16,17 +16,24 @@ import {Noa} from '../../characters/Noa';
 import {EARTH, MOON, Planetscape, Theme, groundHeight} from '../../worlds/Planetscape';
 import {MARS_SYSTEM, MarsOrbit} from '../../worlds/MarsOrbit';
 
+import voice from './voice.generated.json';
+import {Captions, VoiceLine} from '../../engine/overlay';
+
 const FPS = 30;
-const ORBIT_S = 6;
-const WALK_S = 5.5;
-export const SHOWREEL_DURATION = (ORBIT_S + WALK_S * 2) * FPS;
+// Shot lengths follow the narration: each cut lands 0.5 s before its line starts.
+const LINES = voice.lines as VoiceLine[];
+const cut = (i: number) => LINES[i].start - 0.5;
+const ORBIT_S = cut(1);
+const EARTH_S = cut(2) - cut(1);
+const MOON_S = voice.total - cut(2);
+export const SHOWREEL_DURATION = Math.ceil(voice.total * FPS);
 
 const HOURS_PER_SECOND = 3;
 
 const OrbitShot: React.FC = () => {
   const keys: CameraKey[] = [
     {frame: 0, position: [-6, 7, 34], target: [0, 0, 0], fov: 38},
-    {frame: ORBIT_S * FPS, position: [18, 9, 26], target: [1, 0, 0], fov: 36},
+    {frame: Math.round(ORBIT_S * FPS), position: [18, 9, 26], target: [1, 0, 0], fov: 36},
   ];
   return (
     <AbsoluteFill>
@@ -48,7 +55,7 @@ const OrbitShot: React.FC = () => {
   );
 };
 
-const WalkShot: React.FC<{theme: Theme; g: number; label: string; accent: string}> = ({theme, g, label, accent}) => {
+const WalkShot: React.FC<{theme: Theme; g: number; label: string; accent: string; length: number}> = ({theme, g, label, accent, length: WALK_S}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const noaWalk: WalkSpec = {start: 0.6, end: WALK_S - 0.4, g, legLength: 0.38};
@@ -61,7 +68,7 @@ const WalkShot: React.FC<{theme: Theme; g: number; label: string; accent: string
   const endN = x0 + walkAt(WALK_S, noaWalk).distance;
   const keys: CameraKey[] = [
     {frame: 0, position: [x0 + 0.2, 1.3, 5.6], target: [x0 + 0.4, 0.7, 0], fov: 40},
-    {frame: WALK_S * FPS, position: [endN + 0.4, 1.3, 5.2], target: [endN - 0.2, 0.7, 0], fov: 40},
+    {frame: Math.round(WALK_S * FPS), position: [endN + 0.4, 1.3, 5.2], target: [endN - 0.2, 0.7, 0], fov: 40},
   ];
   const vN = walkingSpeed(g, 0.38);
   return (
@@ -96,16 +103,22 @@ export const WorldsShowreel: React.FC = () => {
   const {fps} = useVideoConfig();
   return (
     <AbsoluteFill style={{backgroundColor: '#04050c', fontFamily: FONT}}>
-      <Sequence durationInFrames={ORBIT_S * fps}>
+      <Sequence durationInFrames={Math.round(ORBIT_S * fps)}>
         <OrbitShot />
       </Sequence>
-      <Sequence from={ORBIT_S * fps} durationInFrames={WALK_S * fps}>
-        <WalkShot theme={EARTH} g={GRAVITY.earth} label="EARTH" accent="#4d9fff" />
+      <Sequence from={Math.round(cut(1) * fps)} durationInFrames={Math.round(EARTH_S * fps)}>
+        <WalkShot theme={EARTH} g={GRAVITY.earth} label="EARTH" accent="#4d9fff" length={EARTH_S} />
       </Sequence>
-      <Sequence from={(ORBIT_S + WALK_S) * fps} durationInFrames={WALK_S * fps}>
-        <WalkShot theme={MOON} g={GRAVITY.moon} label="MOON" accent="#bdbdc2" />
+      <Sequence from={Math.round(cut(2) * fps)} durationInFrames={Math.round(MOON_S * fps)}>
+        <WalkShot theme={MOON} g={GRAVITY.moon} label="MOON" accent="#bdbdc2" length={MOON_S} />
       </Sequence>
-      <Audio src={staticFile('sfx/pad.wav')} volume={0.25} />
+      <Captions lines={LINES} />
+      <Audio src={staticFile('sfx/pad.wav')} volume={0.12} />
+      {LINES.map((l) => (
+        <Sequence key={l.id} from={Math.round(l.start * fps)}>
+          <Audio src={staticFile(l.file)} volume={1} />
+        </Sequence>
+      ))}
     </AbsoluteFill>
   );
 };

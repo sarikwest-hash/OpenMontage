@@ -1,0 +1,266 @@
+{
+  "episode": "showreel",
+  "total": 21.958,
+  "lines": [
+    {
+      "id": "orbit",
+      "speaker": "narrator",
+      "text": "Mars has two tiny moons. Phobos circles it in under eight hours. Deimos takes about thirty.",
+      "file": "showreel/voice/orbit.wav",
+      "start": 0.6,
+      "duration": 5.608,
+      "words": [
+        {
+          "word": "Mars",
+          "start": 0.08,
+          "end": 0.365
+        },
+        {
+          "word": "has",
+          "start": 0.365,
+          "end": 0.597
+        },
+        {
+          "word": "two",
+          "start": 0.597,
+          "end": 0.83
+        },
+        {
+          "word": "tiny",
+          "start": 0.83,
+          "end": 1.115
+        },
+        {
+          "word": "moons.",
+          "start": 1.115,
+          "end": 1.451
+        },
+        {
+          "word": "Phobos",
+          "start": 1.581,
+          "end": 1.969
+        },
+        {
+          "word": "circles",
+          "start": 1.969,
+          "end": 2.409
+        },
+        {
+          "word": "it",
+          "start": 2.409,
+          "end": 2.59
+        },
+        {
+          "word": "in",
+          "start": 2.59,
+          "end": 2.771
+        },
+        {
+          "word": "under",
+          "start": 2.771,
+          "end": 3.107
+        },
+        {
+          "word": "eight",
+          "start": 3.107,
+          "end": 3.444
+        },
+        {
+          "word": "hours.",
+          "start": 3.444,
+          "end": 3.78
+        },
+        {
+          "word": "Deimos",
+          "start": 3.909,
+          "end": 4.297
+        },
+        {
+          "word": "takes",
+          "start": 4.297,
+          "end": 4.634
+        },
+        {
+          "word": "about",
+          "start": 4.634,
+          "end": 4.97
+        },
+        {
+          "word": "thirty.",
+          "start": 4.97,
+          "end": 5.358
+        }
+      ]
+    },
+    {
+      "id": "earth",
+      "speaker": "narrator",
+      "text": "On Earth, Noa's relaxed walking speed is about one meter per second.",
+      "file": "showreel/voice/earth.wav",
+      "start": 7.808,
+      "duration": 4.005,
+      "words": [
+        {
+          "word": "On",
+          "start": 0.08,
+          "end": 0.256
+        },
+        {
+          "word": "Earth,",
+          "start": 0.256,
+          "end": 0.583
+        },
+        {
+          "word": "Noa's",
+          "start": 0.643,
+          "end": 0.92
+        },
+        {
+          "word": "relaxed",
+          "start": 0.92,
+          "end": 1.347
+        },
+        {
+          "word": "walking",
+          "start": 1.347,
+          "end": 1.774
+        },
+        {
+          "word": "speed",
+          "start": 1.774,
+          "end": 2.101
+        },
+        {
+          "word": "is",
+          "start": 2.101,
+          "end": 2.277
+        },
+        {
+          "word": "about",
+          "start": 2.277,
+          "end": 2.604
+        },
+        {
+          "word": "one",
+          "start": 2.604,
+          "end": 2.83
+        },
+        {
+          "word": "meter",
+          "start": 2.83,
+          "end": 3.157
+        },
+        {
+          "word": "per",
+          "start": 3.157,
+          "end": 3.383
+        },
+        {
+          "word": "second.",
+          "start": 3.383,
+          "end": 3.76
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "speaker": "narrator",
+      "text": "On the Moon, gravity is six times weaker, so a comfortable walk slows down to a careful stroll.",
+      "file": "showreel/voice/moon.wav",
+      "start": 13.413,
+      "duration": 5.445,
+      "words": [
+        {
+          "word": "On",
+          "start": 0.08,
+          "end": 0.252
+        },
+        {
+          "word": "the",
+          "start": 0.252,
+          "end": 0.473
+        },
+        {
+          "word": "Moon,",
+          "start": 0.473,
+          "end": 0.742
+        },
+        {
+          "word": "gravity",
+          "start": 0.801,
+          "end": 1.218
+        },
+        {
+          "word": "is",
+          "start": 1.218,
+          "end": 1.39
+        },
+        {
+          "word": "six",
+          "start": 1.39,
+          "end": 1.611
+        },
+        {
+          "word": "times",
+          "start": 1.611,
+          "end": 1.93
+        },
+        {
+          "word": "weaker,",
+          "start": 1.93,
+          "end": 2.298
+        },
+        {
+          "word": "so",
+          "start": 2.357,
+          "end": 2.528
+        },
+        {
+          "word": "a",
+          "start": 2.528,
+          "end": 2.651
+        },
+        {
+          "word": "comfortable",
+          "start": 2.651,
+          "end": 3.264
+        },
+        {
+          "word": "walk",
+          "start": 3.264,
+          "end": 3.534
+        },
+        {
+          "word": "slows",
+          "start": 3.534,
+          "end": 3.853
+        },
+        {
+          "word": "down",
+          "start": 3.853,
+          "end": 4.123
+        },
+        {
+          "word": "to",
+          "start": 4.123,
+          "end": 4.295
+        },
+        {
+          "word": "a",
+          "start": 4.295,
+          "end": 4.417
+        },
+        {
+          "word": "careful",
+          "start": 4.417,
+          "end": 4.834
+        },
+        {
+          "word": "stroll.",
+          "start": 4.834,
+          "end": 5.202
+        }
+      ]
+    }
+  ]
+}

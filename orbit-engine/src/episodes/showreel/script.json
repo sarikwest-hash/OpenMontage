@@ -1,0 +1,12 @@
+{
+  "episode": "showreel",
+  "voice": "en-us-ryan-high",
+  "gap_seconds": 1.6,
+  "start_pad_seconds": 0.6,
+  "end_pad_seconds": 1.5,
+  "lines": [
+    {"id": "orbit", "speaker": "narrator", "text": "Mars has two tiny moons. Phobos circles it in under eight hours. Deimos takes about thirty."},
+    {"id": "earth", "speaker": "narrator", "text": "On Earth, Noa's relaxed walking speed is about one meter per second."},
+    {"id": "moon", "speaker": "narrator", "text": "On the Moon, gravity is six times weaker, so a comfortable walk slows down to a careful stroll."}
+  ]
+}
