@@ -1,0 +1,17 @@
+{
+  "episode": "gravity_short",
+  "voice": "en-us-ryan-high",
+  "voices": {"narrator": "en-us-ryan-high", "noa": "en-us-lessac-medium"},
+  "length_scale": 0.92,
+  "gap_seconds": 0.25,
+  "start_pad_seconds": 0.05,
+  "end_pad_seconds": 1.2,
+  "lines": [
+    {"id": "hook", "speaker": "narrator", "text": "On Mars, your legs are suddenly superpowers.", "pause_after": 0.3},
+    {"id": "noa1", "speaker": "noa", "text": "Watch this, Orbi!", "pause_after": 0.2},
+    {"id": "push", "speaker": "narrator", "text": "Same legs. Same push. But Mars pulls with only thirty eight percent of Earth's gravity.", "pause_after": 0.2},
+    {"id": "air", "speaker": "narrator", "text": "So she goes almost three times higher, and hangs there for two whole seconds.", "pause_after": 0.2},
+    {"id": "noa2", "speaker": "noa", "text": "Um... how do I stop?", "pause_after": 0.2},
+    {"id": "button", "speaker": "narrator", "text": "You don't. You just wait for Mars to pull you back.", "pause_after": 0.3}
+  ]
+}

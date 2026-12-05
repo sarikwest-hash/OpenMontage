@@ -1,0 +1,50 @@
+{
+  "episode": "mars_teaser",
+  "voice": "en-us-ryan-high",
+  "voices": {
+    "narrator": "en-us-ryan-high",
+    "noa": "en-us-lessac-medium"
+  },
+  "length_scale": 0.95,
+  "gap_seconds": 0.55,
+  "start_pad_seconds": 0.15,
+  "end_pad_seconds": 3.2,
+  "lines": [
+    {
+      "id": "hook",
+      "speaker": "narrator",
+      "text": "We dropped Orbi on Mars. You won't believe what happened next.",
+      "pause_after": 1.6
+    },
+    {
+      "id": "jump",
+      "speaker": "narrator",
+      "text": "One jump here sends you almost three times higher.",
+      "pause_after": 1.1
+    },
+    {
+      "id": "noa",
+      "speaker": "noa",
+      "text": "Orbi... why is the sunset blue?",
+      "length_scale": 1.05,
+      "pause_after": 0.9
+    },
+    {
+      "id": "storm",
+      "speaker": "narrator",
+      "text": "Mars has blue sunsets, and dust storms that can swallow the entire planet.",
+      "pause_after": 1.2
+    },
+    {
+      "id": "phobos",
+      "speaker": "narrator",
+      "text": "And one of its moons is slowly falling out of the sky.",
+      "pause_after": 0.9
+    },
+    {
+      "id": "title",
+      "speaker": "narrator",
+      "text": "Orbi and Noa, on Mars. December twelfth."
+    }
+  ]
+}

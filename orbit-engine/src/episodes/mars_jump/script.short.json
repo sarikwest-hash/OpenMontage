@@ -1,0 +1,16 @@
+{
+  "episode": "mars_jump",
+  "voice": "en-us-ryan-high",
+  "length_scale": 1.0,
+  "gap_seconds": 0.35,
+  "start_pad_seconds": 0.25,
+  "end_pad_seconds": 1.2,
+  "lines": [
+    {"id": "hook", "speaker": "narrator", "text": "If you jumped on Mars, you'd stay in the air two and a half times longer than on Earth."},
+    {"id": "intro", "speaker": "narrator", "text": "Here's why. Mars gravity is only thirty-eight percent of Earth's."},
+    {"id": "question", "speaker": "narrator", "text": "Give Orbi exactly the same leg power on both planets."},
+    {"id": "earth", "speaker": "narrator", "text": "On Earth, that push lifts Orbi about half a meter."},
+    {"id": "mars", "speaker": "narrator", "text": "On Mars, the very same push sends it over one point three meters high. Now watch them land."},
+    {"id": "outro", "speaker": "narrator", "text": "Same legs. Different planet."}
+  ]
+}

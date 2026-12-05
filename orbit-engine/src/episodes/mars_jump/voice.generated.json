@@ -1,0 +1,371 @@
+{
+  "episode": "mars_jump",
+  "total": 23.077,
+  "lines": [
+    {
+      "id": "intro",
+      "speaker": "narrator",
+      "text": "This is Mars. Its gravity is only thirty-eight percent of Earth's.",
+      "file": "mars_jump/voice/intro.wav",
+      "start": 0.6,
+      "duration": 3.553,
+      "words": [
+        {
+          "word": "This",
+          "start": 0.08,
+          "end": 0.331
+        },
+        {
+          "word": "is",
+          "start": 0.331,
+          "end": 0.491
+        },
+        {
+          "word": "Mars.",
+          "start": 0.491,
+          "end": 0.741
+        },
+        {
+          "word": "Its",
+          "start": 0.855,
+          "end": 1.061
+        },
+        {
+          "word": "gravity",
+          "start": 1.061,
+          "end": 1.448
+        },
+        {
+          "word": "is",
+          "start": 1.448,
+          "end": 1.608
+        },
+        {
+          "word": "only",
+          "start": 1.608,
+          "end": 1.859
+        },
+        {
+          "word": "thirty-eight",
+          "start": 1.859,
+          "end": 2.429
+        },
+        {
+          "word": "percent",
+          "start": 2.429,
+          "end": 2.817
+        },
+        {
+          "word": "of",
+          "start": 2.817,
+          "end": 2.977
+        },
+        {
+          "word": "Earth's.",
+          "start": 2.977,
+          "end": 3.319
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "speaker": "narrator",
+      "text": "So what happens if Orbi jumps with exactly the same leg power?",
+      "file": "mars_jump/voice/question.wav",
+      "start": 4.603,
+      "duration": 3.715,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.08,
+          "end": 0.255
+        },
+        {
+          "word": "what",
+          "start": 0.255,
+          "end": 0.529
+        },
+        {
+          "word": "happens",
+          "start": 0.529,
+          "end": 0.953
+        },
+        {
+          "word": "if",
+          "start": 0.953,
+          "end": 1.127
+        },
+        {
+          "word": "Orbi",
+          "start": 1.127,
+          "end": 1.401
+        },
+        {
+          "word": "jumps",
+          "start": 1.401,
+          "end": 1.725
+        },
+        {
+          "word": "with",
+          "start": 1.725,
+          "end": 2.0
+        },
+        {
+          "word": "exactly",
+          "start": 2.0,
+          "end": 2.423
+        },
+        {
+          "word": "the",
+          "start": 2.423,
+          "end": 2.648
+        },
+        {
+          "word": "same",
+          "start": 2.648,
+          "end": 2.922
+        },
+        {
+          "word": "leg",
+          "start": 2.922,
+          "end": 3.146
+        },
+        {
+          "word": "power?",
+          "start": 3.146,
+          "end": 3.471
+        }
+      ]
+    },
+    {
+      "id": "earth",
+      "speaker": "narrator",
+      "text": "On Earth, that push lifts Orbi about half a meter.",
+      "file": "mars_jump/voice/earth.wav",
+      "start": 8.768,
+      "duration": 2.914,
+      "words": [
+        {
+          "word": "On",
+          "start": 0.08,
+          "end": 0.245
+        },
+        {
+          "word": "Earth,",
+          "start": 0.245,
+          "end": 0.55
+        },
+        {
+          "word": "that",
+          "start": 0.607,
+          "end": 0.866
+        },
+        {
+          "word": "push",
+          "start": 0.866,
+          "end": 1.124
+        },
+        {
+          "word": "lifts",
+          "start": 1.124,
+          "end": 1.43
+        },
+        {
+          "word": "Orbi",
+          "start": 1.43,
+          "end": 1.689
+        },
+        {
+          "word": "about",
+          "start": 1.689,
+          "end": 1.994
+        },
+        {
+          "word": "half",
+          "start": 1.994,
+          "end": 2.253
+        },
+        {
+          "word": "a",
+          "start": 2.253,
+          "end": 2.371
+        },
+        {
+          "word": "meter.",
+          "start": 2.371,
+          "end": 2.677
+        }
+      ]
+    },
+    {
+      "id": "mars",
+      "speaker": "narrator",
+      "text": "On Mars, the very same push sends it over one point three meters high, and keeps it in the air two and a half times longer.",
+      "file": "mars_jump/voice/mars.wav",
+      "start": 12.132,
+      "duration": 6.815,
+      "words": [
+        {
+          "word": "On",
+          "start": 0.08,
+          "end": 0.247
+        },
+        {
+          "word": "Mars,",
+          "start": 0.247,
+          "end": 0.509
+        },
+        {
+          "word": "the",
+          "start": 0.566,
+          "end": 0.78
+        },
+        {
+          "word": "very",
+          "start": 0.78,
+          "end": 1.042
+        },
+        {
+          "word": "same",
+          "start": 1.042,
+          "end": 1.304
+        },
+        {
+          "word": "push",
+          "start": 1.304,
+          "end": 1.566
+        },
+        {
+          "word": "sends",
+          "start": 1.566,
+          "end": 1.875
+        },
+        {
+          "word": "it",
+          "start": 1.875,
+          "end": 2.042
+        },
+        {
+          "word": "over",
+          "start": 2.042,
+          "end": 2.304
+        },
+        {
+          "word": "one",
+          "start": 2.304,
+          "end": 2.518
+        },
+        {
+          "word": "point",
+          "start": 2.518,
+          "end": 2.828
+        },
+        {
+          "word": "three",
+          "start": 2.828,
+          "end": 3.137
+        },
+        {
+          "word": "meters",
+          "start": 3.137,
+          "end": 3.495
+        },
+        {
+          "word": "high,",
+          "start": 3.495,
+          "end": 3.757
+        },
+        {
+          "word": "and",
+          "start": 3.814,
+          "end": 4.028
+        },
+        {
+          "word": "keeps",
+          "start": 4.028,
+          "end": 4.338
+        },
+        {
+          "word": "it",
+          "start": 4.338,
+          "end": 4.504
+        },
+        {
+          "word": "in",
+          "start": 4.504,
+          "end": 4.671
+        },
+        {
+          "word": "the",
+          "start": 4.671,
+          "end": 4.885
+        },
+        {
+          "word": "air",
+          "start": 4.885,
+          "end": 5.1
+        },
+        {
+          "word": "two",
+          "start": 5.1,
+          "end": 5.314
+        },
+        {
+          "word": "and",
+          "start": 5.314,
+          "end": 5.528
+        },
+        {
+          "word": "a",
+          "start": 5.528,
+          "end": 5.647
+        },
+        {
+          "word": "half",
+          "start": 5.647,
+          "end": 5.909
+        },
+        {
+          "word": "times",
+          "start": 5.909,
+          "end": 6.219
+        },
+        {
+          "word": "longer.",
+          "start": 6.219,
+          "end": 6.576
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "speaker": "narrator",
+      "text": "Same legs. Different planet.",
+      "file": "mars_jump/voice/outro.wav",
+      "start": 19.397,
+      "duration": 1.73,
+      "words": [
+        {
+          "word": "Same",
+          "start": 0.08,
+          "end": 0.327
+        },
+        {
+          "word": "legs.",
+          "start": 0.327,
+          "end": 0.575
+        },
+        {
+          "word": "Different",
+          "start": 0.687,
+          "end": 1.16
+        },
+        {
+          "word": "planet.",
+          "start": 1.16,
+          "end": 1.497
+        }
+      ]
+    }
+  ]
+}

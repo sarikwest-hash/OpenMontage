@@ -1,0 +1,356 @@
+{
+  "episode": "mars_teaser",
+  "total": 29.666,
+  "lines": [
+    {
+      "id": "hook",
+      "speaker": "narrator",
+      "text": "We dropped Orbi on Mars. You won't believe what happened next.",
+      "file": "mars_teaser/voice/hook.wav",
+      "start": 0.15,
+      "duration": 3.158,
+      "words": [
+        {
+          "word": "We",
+          "start": 0.08,
+          "end": 0.227
+        },
+        {
+          "word": "dropped",
+          "start": 0.227,
+          "end": 0.583
+        },
+        {
+          "word": "Orbi",
+          "start": 0.583,
+          "end": 0.814
+        },
+        {
+          "word": "on",
+          "start": 0.814,
+          "end": 0.961
+        },
+        {
+          "word": "Mars.",
+          "start": 0.961,
+          "end": 1.192
+        },
+        {
+          "word": "You",
+          "start": 1.297,
+          "end": 1.486
+        },
+        {
+          "word": "won't",
+          "start": 1.486,
+          "end": 1.716
+        },
+        {
+          "word": "believe",
+          "start": 1.716,
+          "end": 2.073
+        },
+        {
+          "word": "what",
+          "start": 2.073,
+          "end": 2.304
+        },
+        {
+          "word": "happened",
+          "start": 2.304,
+          "end": 2.702
+        },
+        {
+          "word": "next.",
+          "start": 2.702,
+          "end": 2.933
+        }
+      ]
+    },
+    {
+      "id": "jump",
+      "speaker": "narrator",
+      "text": "One jump here sends you almost three times higher.",
+      "file": "mars_teaser/voice/jump.wav",
+      "start": 5.458,
+      "duration": 2.705,
+      "words": [
+        {
+          "word": "One",
+          "start": 0.08,
+          "end": 0.278
+        },
+        {
+          "word": "jump",
+          "start": 0.278,
+          "end": 0.519
+        },
+        {
+          "word": "here",
+          "start": 0.519,
+          "end": 0.761
+        },
+        {
+          "word": "sends",
+          "start": 0.761,
+          "end": 1.047
+        },
+        {
+          "word": "you",
+          "start": 1.047,
+          "end": 1.245
+        },
+        {
+          "word": "almost",
+          "start": 1.245,
+          "end": 1.574
+        },
+        {
+          "word": "three",
+          "start": 1.574,
+          "end": 1.86
+        },
+        {
+          "word": "times",
+          "start": 1.86,
+          "end": 2.146
+        },
+        {
+          "word": "higher.",
+          "start": 2.146,
+          "end": 2.475
+        }
+      ]
+    },
+    {
+      "id": "noa",
+      "speaker": "noa",
+      "text": "Orbi... why is the sunset blue?",
+      "file": "mars_teaser/voice/noa.wav",
+      "start": 9.813,
+      "duration": 1.968,
+      "words": [
+        {
+          "word": "Orbi...",
+          "start": 0.08,
+          "end": 0.35
+        },
+        {
+          "word": "why",
+          "start": 0.473,
+          "end": 0.694
+        },
+        {
+          "word": "is",
+          "start": 0.694,
+          "end": 0.866
+        },
+        {
+          "word": "the",
+          "start": 0.866,
+          "end": 1.087
+        },
+        {
+          "word": "sunset",
+          "start": 1.087,
+          "end": 1.455
+        },
+        {
+          "word": "blue?",
+          "start": 1.455,
+          "end": 1.725
+        }
+      ]
+    },
+    {
+      "id": "storm",
+      "speaker": "narrator",
+      "text": "Mars has blue sunsets, and dust storms that can swallow the entire planet.",
+      "file": "mars_teaser/voice/storm.wav",
+      "start": 13.231,
+      "duration": 3.878,
+      "words": [
+        {
+          "word": "Mars",
+          "start": 0.08,
+          "end": 0.323
+        },
+        {
+          "word": "has",
+          "start": 0.323,
+          "end": 0.522
+        },
+        {
+          "word": "blue",
+          "start": 0.522,
+          "end": 0.765
+        },
+        {
+          "word": "sunsets,",
+          "start": 0.765,
+          "end": 1.141
+        },
+        {
+          "word": "and",
+          "start": 1.194,
+          "end": 1.393
+        },
+        {
+          "word": "dust",
+          "start": 1.393,
+          "end": 1.636
+        },
+        {
+          "word": "storms",
+          "start": 1.636,
+          "end": 1.967
+        },
+        {
+          "word": "that",
+          "start": 1.967,
+          "end": 2.211
+        },
+        {
+          "word": "can",
+          "start": 2.211,
+          "end": 2.41
+        },
+        {
+          "word": "swallow",
+          "start": 2.41,
+          "end": 2.785
+        },
+        {
+          "word": "the",
+          "start": 2.785,
+          "end": 2.984
+        },
+        {
+          "word": "entire",
+          "start": 2.984,
+          "end": 3.316
+        },
+        {
+          "word": "planet.",
+          "start": 3.316,
+          "end": 3.647
+        }
+      ]
+    },
+    {
+      "id": "phobos",
+      "speaker": "narrator",
+      "text": "And one of its moons is slowly falling out of the sky.",
+      "file": "mars_teaser/voice/phobos.wav",
+      "start": 18.859,
+      "duration": 2.682,
+      "words": [
+        {
+          "word": "And",
+          "start": 0.08,
+          "end": 0.259
+        },
+        {
+          "word": "one",
+          "start": 0.259,
+          "end": 0.437
+        },
+        {
+          "word": "of",
+          "start": 0.437,
+          "end": 0.576
+        },
+        {
+          "word": "its",
+          "start": 0.576,
+          "end": 0.755
+        },
+        {
+          "word": "moons",
+          "start": 0.755,
+          "end": 1.013
+        },
+        {
+          "word": "is",
+          "start": 1.013,
+          "end": 1.152
+        },
+        {
+          "word": "slowly",
+          "start": 1.152,
+          "end": 1.45
+        },
+        {
+          "word": "falling",
+          "start": 1.45,
+          "end": 1.788
+        },
+        {
+          "word": "out",
+          "start": 1.788,
+          "end": 1.966
+        },
+        {
+          "word": "of",
+          "start": 1.966,
+          "end": 2.105
+        },
+        {
+          "word": "the",
+          "start": 2.105,
+          "end": 2.284
+        },
+        {
+          "word": "sky.",
+          "start": 2.284,
+          "end": 2.463
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "speaker": "narrator",
+      "text": "Orbi and Noa, on Mars. December twelfth.",
+      "file": "mars_teaser/voice/title.wav",
+      "start": 22.991,
+      "duration": 2.926,
+      "words": [
+        {
+          "word": "Orbi",
+          "start": 0.08,
+          "end": 0.394
+        },
+        {
+          "word": "and",
+          "start": 0.394,
+          "end": 0.651
+        },
+        {
+          "word": "Noa,",
+          "start": 0.651,
+          "end": 0.909
+        },
+        {
+          "word": "on",
+          "start": 0.977,
+          "end": 1.177
+        },
+        {
+          "word": "Mars.",
+          "start": 1.177,
+          "end": 1.491
+        },
+        {
+          "word": "December",
+          "start": 1.634,
+          "end": 2.177
+        },
+        {
+          "word": "twelfth.",
+          "start": 2.177,
+          "end": 2.663
+        }
+      ]
+    }
+  ]
+}
