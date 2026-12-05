@@ -21,11 +21,13 @@ export type VoiceWord = {word: string; start: number; end: number};
 export type VoiceLine = {id: string; text: string; file: string; start: number; duration: number; words: VoiceWord[]; speaker: string};
 
 /** Karaoke captions: short chunks (≤ maxWords), current word highlighted. */
-export const Captions: React.FC<{lines: VoiceLine[]; maxWords?: number; bottom?: number; size?: number}> = ({
+export const Captions: React.FC<{lines: VoiceLine[]; maxWords?: number; bottom?: number; size?: number; highlight?: string; pop?: number}> = ({
   lines,
   maxWords = 6,
   bottom = 90,
   size = 54,
+  highlight = '#ffd23f',
+  pop: popAmount = 0.08,
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -58,7 +60,7 @@ export const Captions: React.FC<{lines: VoiceLine[]; maxWords?: number; bottom?:
         fontFamily: FONT,
         fontWeight: 700,
         fontSize: size,
-        transform: `scale(${0.92 + 0.08 * pop})`,
+        transform: `scale(${1 - popAmount + popAmount * pop})`,
       }}
     >
       <div style={{display: 'flex', gap: size * 0.28, flexWrap: 'wrap', justifyContent: 'center', maxWidth: '80%'}}>
@@ -68,7 +70,7 @@ export const Captions: React.FC<{lines: VoiceLine[]; maxWords?: number; bottom?:
             <span
               key={i}
               style={{
-                color: active ? '#ffd23f' : '#ffffff',
+                color: active ? highlight : '#ffffff',
                 WebkitTextStroke: `${size * 0.11}px #1d1420`,
                 paintOrder: 'stroke fill',
                 textShadow: '0 6px 0 rgba(29,20,32,0.55)',

@@ -1,0 +1,341 @@
+{
+  "episode": "gravity_short",
+  "total": 20.924,
+  "lines": [
+    {
+      "id": "hook",
+      "speaker": "narrator",
+      "text": "On Mars, your legs are suddenly superpowers.",
+      "file": "gravity_short/voice/hook.wav",
+      "start": 0.05,
+      "duration": 2.728,
+      "words": [
+        {
+          "word": "On",
+          "start": 0.08,
+          "end": 0.256
+        },
+        {
+          "word": "Mars,",
+          "start": 0.256,
+          "end": 0.533
+        },
+        {
+          "word": "your",
+          "start": 0.594,
+          "end": 0.871
+        },
+        {
+          "word": "legs",
+          "start": 0.871,
+          "end": 1.148
+        },
+        {
+          "word": "are",
+          "start": 1.148,
+          "end": 1.374
+        },
+        {
+          "word": "suddenly",
+          "start": 1.374,
+          "end": 1.853
+        },
+        {
+          "word": "superpowers.",
+          "start": 1.853,
+          "end": 2.482
+        }
+      ]
+    },
+    {
+      "id": "noa1",
+      "speaker": "noa",
+      "text": "Watch this, Orbi!",
+      "file": "gravity_short/voice/noa1.wav",
+      "start": 3.328,
+      "duration": 1.664,
+      "words": [
+        {
+          "word": "Watch",
+          "start": 0.08,
+          "end": 0.529
+        },
+        {
+          "word": "this,",
+          "start": 0.529,
+          "end": 0.909
+        },
+        {
+          "word": "Orbi!",
+          "start": 0.992,
+          "end": 1.371
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "speaker": "narrator",
+      "text": "Same legs. Same push. But Mars pulls with only thirty eight percent of Earth's gravity.",
+      "file": "gravity_short/voice/push.wav",
+      "start": 5.442,
+      "duration": 4.656,
+      "words": [
+        {
+          "word": "Same",
+          "start": 0.08,
+          "end": 0.328
+        },
+        {
+          "word": "legs.",
+          "start": 0.328,
+          "end": 0.575
+        },
+        {
+          "word": "Same",
+          "start": 0.688,
+          "end": 0.935
+        },
+        {
+          "word": "push.",
+          "start": 0.935,
+          "end": 1.183
+        },
+        {
+          "word": "But",
+          "start": 1.295,
+          "end": 1.498
+        },
+        {
+          "word": "Mars",
+          "start": 1.498,
+          "end": 1.745
+        },
+        {
+          "word": "pulls",
+          "start": 1.745,
+          "end": 2.038
+        },
+        {
+          "word": "with",
+          "start": 2.038,
+          "end": 2.285
+        },
+        {
+          "word": "only",
+          "start": 2.285,
+          "end": 2.533
+        },
+        {
+          "word": "thirty",
+          "start": 2.533,
+          "end": 2.87
+        },
+        {
+          "word": "eight",
+          "start": 2.87,
+          "end": 3.163
+        },
+        {
+          "word": "percent",
+          "start": 3.163,
+          "end": 3.545
+        },
+        {
+          "word": "of",
+          "start": 3.545,
+          "end": 3.703
+        },
+        {
+          "word": "Earth's",
+          "start": 3.703,
+          "end": 4.041
+        },
+        {
+          "word": "gravity.",
+          "start": 4.041,
+          "end": 4.423
+        }
+      ]
+    },
+    {
+      "id": "air",
+      "speaker": "narrator",
+      "text": "So she goes almost three times higher, and hangs there for two whole seconds.",
+      "file": "gravity_short/voice/air.wav",
+      "start": 10.548,
+      "duration": 4.389,
+      "words": [
+        {
+          "word": "So",
+          "start": 0.08,
+          "end": 0.249
+        },
+        {
+          "word": "she",
+          "start": 0.249,
+          "end": 0.466
+        },
+        {
+          "word": "goes",
+          "start": 0.466,
+          "end": 0.732
+        },
+        {
+          "word": "almost",
+          "start": 0.732,
+          "end": 1.095
+        },
+        {
+          "word": "three",
+          "start": 1.095,
+          "end": 1.409
+        },
+        {
+          "word": "times",
+          "start": 1.409,
+          "end": 1.723
+        },
+        {
+          "word": "higher,",
+          "start": 1.723,
+          "end": 2.085
+        },
+        {
+          "word": "and",
+          "start": 2.143,
+          "end": 2.36
+        },
+        {
+          "word": "hangs",
+          "start": 2.36,
+          "end": 2.674
+        },
+        {
+          "word": "there",
+          "start": 2.674,
+          "end": 2.988
+        },
+        {
+          "word": "for",
+          "start": 2.988,
+          "end": 3.206
+        },
+        {
+          "word": "two",
+          "start": 3.206,
+          "end": 3.423
+        },
+        {
+          "word": "whole",
+          "start": 3.423,
+          "end": 3.737
+        },
+        {
+          "word": "seconds.",
+          "start": 3.737,
+          "end": 4.148
+        }
+      ]
+    },
+    {
+      "id": "noa2",
+      "speaker": "noa",
+      "text": "Um... how do I stop?",
+      "file": "gravity_short/voice/noa2.wav",
+      "start": 15.387,
+      "duration": 1.12,
+      "words": [
+        {
+          "word": "Um...",
+          "start": 0.08,
+          "end": 0.211
+        },
+        {
+          "word": "how",
+          "start": 0.305,
+          "end": 0.474
+        },
+        {
+          "word": "do",
+          "start": 0.474,
+          "end": 0.606
+        },
+        {
+          "word": "I",
+          "start": 0.606,
+          "end": 0.7
+        },
+        {
+          "word": "stop?",
+          "start": 0.7,
+          "end": 0.906
+        }
+      ]
+    },
+    {
+      "id": "button",
+      "speaker": "narrator",
+      "text": "You don't. You just wait for Mars to pull you back.",
+      "file": "gravity_short/voice/button.wav",
+      "start": 16.957,
+      "duration": 2.218,
+      "words": [
+        {
+          "word": "You",
+          "start": 0.08,
+          "end": 0.233
+        },
+        {
+          "word": "don't.",
+          "start": 0.233,
+          "end": 0.419
+        },
+        {
+          "word": "You",
+          "start": 0.504,
+          "end": 0.656
+        },
+        {
+          "word": "just",
+          "start": 0.656,
+          "end": 0.843
+        },
+        {
+          "word": "wait",
+          "start": 0.843,
+          "end": 1.029
+        },
+        {
+          "word": "for",
+          "start": 1.029,
+          "end": 1.182
+        },
+        {
+          "word": "Mars",
+          "start": 1.182,
+          "end": 1.368
+        },
+        {
+          "word": "to",
+          "start": 1.368,
+          "end": 1.487
+        },
+        {
+          "word": "pull",
+          "start": 1.487,
+          "end": 1.674
+        },
+        {
+          "word": "you",
+          "start": 1.674,
+          "end": 1.826
+        },
+        {
+          "word": "back.",
+          "start": 1.826,
+          "end": 2.013
+        }
+      ]
+    }
+  ]
+}

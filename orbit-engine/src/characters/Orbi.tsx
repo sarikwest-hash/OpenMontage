@@ -8,6 +8,7 @@
  */
 import React from 'react';
 import {Part, shadeOf} from '../engine/cutout';
+import {Emotes} from './emotes';
 import {CharacterProps, CharacterRoot, Pose, STRIDE_SCALE, View, placeLeg, useView} from './rig';
 
 export const ORBI_PALETTE = {
@@ -42,6 +43,47 @@ const LAYOUT: Record<
   side: {face: {x: 0.255, rx: 0.075, eyeRx: 0.024}, ring: {rot: -0.05, sy: 0.09}, antennaX: -0.05, hips: {near: 0.01, far: -0.02}, arms: {near: 0.0, far: null}, badge: null, backPanel: false},
   q3back: {face: null, ring: {rot: 0.14, sy: 0.22}, antennaX: -0.04, hips: {near: 0.07, far: -0.08}, arms: {near: 0.24, far: -0.22}, badge: null, backPanel: true},
   back: {face: null, ring: {rot: 0.22, sy: 0.3}, antennaX: -0.02, hips: {near: 0.11, far: -0.11}, arms: {near: 0.27, far: -0.27}, badge: null, backPanel: true},
+};
+
+/** Visor display: one eye, a "brow" bar and a mouth, all drawn as light on the dark visor. */
+const OrbiFace: React.FC<{p: Pose; c: Palette; common: {opacity: number; ink: string}; faceX: number; nudge: number; rx: number; eyeRx: number; eyeH: number}> = ({
+  p, c, common, faceX, nudge, rx, eyeRx, eyeH,
+}) => {
+  const k = rx / 0.175;
+  const ex = faceX + nudge + p.lookX * 0.06 * k;
+  const ey = 0.585 + p.lookY * 0.035;
+  const mx = faceX + nudge;
+  const happy = p.expr === 'happy' || p.expr === 'grin' || p.expr === 'proud';
+  const eyeS = p.expr === 'shock' ? 1.3 : p.expr === 'worried' ? 1.1 : 1;
+  const lid = p.expr === 'smug' || p.expr === 'angry' ? 0.55 : 1;
+  const brow = {worried: [0.1, 0.3], angry: [0.075, -0.35], shock: [0.12, 0], smug: [0.1, 0.25], proud: [0.105, 0], happy: [0.1, 0], grin: [0.1, 0], neutral: null}[p.expr];
+  const glow = {...common};
+  return (
+    <>
+      {happy ? (
+        <Part {...glow} spec={{kind: 'arc', r0: eyeRx * 0.9, r1: eyeRx * 0.9 + 0.022, a0: 0.25, a1: Math.PI - 0.25}} color={c.eye} shade={null} outline={0} position={[ex, ey - 0.02, Z(6)]} scale={[1, 1.1]} />
+      ) : (
+        <group position={[ex, ey - (lid < 1 ? 0.015 : 0), Z(6)]} scale={[eyeS, eyeH * eyeS * lid, 1]}>
+          <Part {...glow} spec={{kind: 'ellipse', rx: eyeRx, ry: 0.07}} color={c.eye} shade={null} outline={0} />
+          <Part {...glow} spec={{kind: 'circle', r: Math.min(0.018, eyeRx * 0.4)}} color="#ffffff" shade={null} outline={0} position={[-eyeRx * 0.3, 0.025, 0.004]} />
+        </group>
+      )}
+      {brow ? (
+        <Part {...glow} spec={{kind: 'roundRect', w: eyeRx * 2.2, h: 0.016, r: 0.008}} color={c.eye} shade={null} outline={0} position={[ex, ey + brow[0] * (p.expr === 'shock' ? 1.05 : 1), Z(6)]} rotation={brow[1]} />
+      ) : null}
+      {p.expr === 'shock' ? (
+        <Part {...glow} spec={{kind: 'ellipse', rx: 0.026 * k, ry: 0.026}} color={c.eye} shade={null} outline={0} position={[mx, 0.49, Z(6)]} />
+      ) : p.expr === 'worried' || p.expr === 'angry' ? (
+        <Part {...glow} spec={{kind: 'arc', r0: 0.03, r1: 0.044, a0: 0.4, a1: Math.PI - 0.4}} color={c.eye} shade={null} outline={0} position={[mx, 0.47, Z(6)]} scale={[k, 1]} />
+      ) : happy ? (
+        <Part {...glow} spec={{kind: 'arc', r0: 0.0, r1: 0.04 + (p.expr === 'grin' ? 0.01 : 0), a0: Math.PI * 1.08, a1: Math.PI * 1.92}} color={c.eye} shade={null} outline={0} position={[mx, 0.515, Z(6)]} scale={[k, 1]} />
+      ) : p.expr === 'smug' ? (
+        <Part {...glow} spec={{kind: 'arc', r0: 0.03, r1: 0.043, a0: Math.PI * 1.3, a1: Math.PI * 1.85}} color={c.eye} shade={null} outline={0} position={[mx + 0.01, 0.52, Z(6)]} rotation={0.2} scale={[k, 1]} />
+      ) : (
+        <Part {...glow} spec={{kind: 'roundRect', w: (0.05 + p.mouth * 0.06) * k, h: 0.012 + p.mouth * 0.02, r: 0.006}} color={c.eye} shade={null} outline={0} position={[mx, 0.495, Z(6)]} />
+      )}
+    </>
+  );
 };
 
 const OrbiBody: React.FC<{p: Pose; c: Palette; opacity: number}> = ({p, c, opacity}) => {
@@ -100,14 +142,11 @@ const OrbiBody: React.FC<{p: Pose; c: Palette; opacity: number}> = ({p, c, opaci
       {L.face ? (
         <>
           <Part {...common} spec={{kind: 'ellipse', rx: L.face.rx, ry: 0.13}} color={c.visor} shade={null} position={[faceX, 0.58, Z(5)]} />
-          <group position={[faceX + sideNudge + p.lookX * 0.06 * (L.face.rx / 0.175), 0.585 + p.lookY * 0.035, Z(6)]} scale={[1, eyeH, 1]}>
-            <Part {...common} spec={{kind: 'ellipse', rx: L.face.eyeRx, ry: 0.07}} color={c.eye} shade={null} outline={0} />
-            <Part {...common} spec={{kind: 'circle', r: Math.min(0.018, L.face.eyeRx * 0.4)}} color="#ffffff" shade={null} outline={0} position={[-L.face.eyeRx * 0.3, 0.025, 0.004]} />
-          </group>
-          <Part {...common} spec={{kind: 'roundRect', w: (0.05 + p.mouth * 0.06) * (L.face.rx / 0.175), h: 0.012 + p.mouth * 0.02, r: 0.006}} color={c.eye} shade={null} outline={0} position={[faceX + sideNudge, 0.495, Z(6)]} />
+          <OrbiFace p={p} c={c} common={common} faceX={faceX} nudge={sideNudge} rx={L.face.rx} eyeRx={L.face.eyeRx} eyeH={eyeH} />
           <Part {...common} spec={{kind: 'arc', r0: 0.12, r1: 0.145, a0: 1.9, a1: 2.6}} color="#ffffff" shade={null} outline={0} position={[faceX, 0.58, Z(6)]} scale={[1.2 * (L.face.rx / 0.175), 0.85]} opacity={opacity * 0.55} />
         </>
       ) : null}
+      {L.face ? <Emotes p={p} hx={faceX} hy={0.62} r={0.3} /> : null}
       {/* near arm in front of the body in profile views */}
       {profile ? (
         <Part {...common} spec={{kind: 'capsule', length: 0.17, r: 0.045}} color={c.limb} position={[L.arms.near, 0.5, Z(7)]} rotation={nearArmRot} />

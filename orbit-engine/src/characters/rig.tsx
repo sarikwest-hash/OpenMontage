@@ -28,7 +28,15 @@ export type Pose = {
   wobble: number;
   /** 0 = neutral, 1 = big smile / open mouth. */
   mouth: number;
+  /** Facial expression (brows, eyes, mouth, emotion effects). Additive to the approved designs. */
+  expr: Expr;
+  /** Head "bonk" pop on an expression change: damped spring, 1 at the change, decays to 0. */
+  bonk: number;
+  /** Seconds since the current expression started (drives sweat drops, "!" pops, steam). */
+  exprT: number;
 };
+
+export type Expr = 'neutral' | 'happy' | 'grin' | 'shock' | 'worried' | 'smug' | 'angry' | 'proud';
 
 export const NEUTRAL: Pose = {
   armL: 0.15,
@@ -47,6 +55,9 @@ export const NEUTRAL: Pose = {
   blink: 0,
   wobble: 0,
   mouth: 0.3,
+  expr: 'neutral',
+  bonk: 0,
+  exprT: 10,
 };
 
 export const pose = (p: Partial<Pose>): Pose => ({...NEUTRAL, ...p});
@@ -56,6 +67,20 @@ export const blinkAt = (t: number, seed = 0) => {
   const period = 3.4 + (seed % 3) * 0.37;
   const local = (t + seed * 1.3) % period;
   return local < 0.12 ? Math.sin((local / 0.12) * Math.PI) : 0;
+};
+
+/**
+ * Expression track: [[seconds, expr], ...]. Returns the expression at time t,
+ * the time since it started, and a damped "bonk" pop (head scale) on every change,
+ * the way cartoon faces snap between emotions on stressed words.
+ */
+export const exprAt = (t: number, keys: [number, Expr][]): Pick<Pose, 'expr' | 'bonk' | 'exprT'> => {
+  let cur: [number, Expr] = [-10, 'neutral'];
+  for (const k of keys) if (t >= k[0]) cur = k;
+  const dt = t - cur[0];
+  const w = 2 * Math.PI * 3.2;
+  const bonk = cur[0] < 0 || dt > 1.5 ? 0 : Math.exp(-0.35 * w * dt) * Math.cos(w * 0.94 * dt);
+  return {expr: cur[1], bonk, exprT: dt};
 };
 
 /** Gentle idle breathing as a tiny squash/stretch. */
@@ -131,7 +156,7 @@ export const CharacterRoot: React.FC<CharacterProps & {children: React.ReactNode
     mirrored = v.flip;
     yaw = az; // the chosen drawing already shows the right angle: face the camera fully
   }
-  const sy = 1 - p.squash;
+  const sy = (1 - p.squash) * (1 + 0.06 * p.bonk);
   const sx = 1 / Math.sqrt(Math.max(0.2, sy));
   return (
     <ViewContext.Provider value={view}>
