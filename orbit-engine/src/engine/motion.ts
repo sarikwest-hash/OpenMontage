@@ -75,8 +75,7 @@ export type WalkSpec = {
   ease?: number;
   /** Peak foot lift as a fraction of leg length. */
   liftRatio?: number;
-  /** Half the distance between the hips (m). Front-facing cut-outs keep each foot
-   * on its own side so the legs never cross; the stride is drawn as lift + a short slide. */
+  /** Unused, kept for compatibility. */
   hipHalfWidth?: number;
 };
 
@@ -121,16 +120,16 @@ export const walkAt = (t: number, w: WalkSpec): {distance: number; speed: number
     return {dx: -S / 2 + S * e, lift: lift * Math.sin(Math.PI * k), stance: false};
   };
   const c = distance / (2 * S);
-  const spread = (w.hipHalfWidth ?? 0.1) * 0.45;
-  const dxScale = Math.min(1, spread / (S / 2));
+  // Full stride here; characters shrink foot travel in front/back views (STRIDE_SCALE)
+  // so the legs never cross when seen head-on.
   const L0 = footAt(c);
   const R0 = footAt(c + 0.5);
-  const L = {...L0, dx: L0.dx * dxScale};
-  const R = {...R0, dx: R0.dx * dxScale};
+  const L = L0;
+  const R = R0;
   const stance = L.stance ? L : R;
   // Inverted pendulum over the stance foot: hip highest when it is right above the foot.
   const Lh = w.legLength;
-  const sd = stance.dx / dxScale; // true stride geometry for the pendulum
+  const sd = stance.dx;
   const bob = Math.sqrt(Math.max(0, Lh * Lh - sd * sd)) - Math.sqrt(Math.max(0, Lh * Lh - (S * S) / 4));
   const sway = Math.sin(2 * Math.PI * c); // weight shifts toward the stance side
   const moving = Math.min(1, speedFactor * 2);
@@ -147,6 +146,8 @@ export const walkAt = (t: number, w: WalkSpec): {distance: number; speed: number
       // Arms counter-swing: each arm follows the opposite foot.
       armL: 0.18 + k(R0.dx / S) * 0.6,
       armR: 0.18 - k(L0.dx / S) * 0.6,
+      // Near arm swings opposite to the near (right) leg.
+      armSwing: k(-(R0.dx / S) * 0.9),
       tilt: k(0.035 * sway) - 0.03 * speedFactor,
       squash: k(-bob * 0.15),
     },

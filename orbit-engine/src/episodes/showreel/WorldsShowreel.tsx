@@ -79,14 +79,14 @@ const WalkShot: React.FC<{theme: Theme; g: number; label: string; accent: string
           <BlobShadow position={[noaX, groundHeight(theme, noaX, 0), 0]} height={0} size={0.4} />
           <Noa
             position={[noaX, groundHeight(theme, noaX, 0) + nw.bob, 0]}
-            pose={pose({...nw.pose, blink: blinkAt(t, 1), lookX: 0.7, mouth: 0.5})}
-            billboard={0.6}
+            pose={pose({...nw.pose, blink: blinkAt(t, 1), lookX: 0.3, mouth: 0.5})}
+            heading={Math.PI / 2}
           />
           <BlobShadow position={[orbiX, groundHeight(theme, orbiX, 0.4), 0.4]} height={0} size={0.35} />
           <Orbi
             position={[orbiX, groundHeight(theme, orbiX, 0.4) + ow.bob, 0.4]}
-            pose={pose({...ow.pose, blink: blinkAt(t, 3), lookX: 0.6, wobble: Math.sin(t * 6) * 0.1})}
-            billboard={0.6}
+            pose={pose({...ow.pose, blink: blinkAt(t, 3), lookX: 0.3, wobble: Math.sin(t * 6) * 0.1})}
+            heading={Math.PI / 2}
           />
         </CameraRig>
       </ThreeCanvas>

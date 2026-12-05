@@ -13,6 +13,8 @@ export type Pose = {
   footLy: number;
   footRx: number;
   footRy: number;
+  /** Fore/aft arm swing (rad, + = near arm forward). Used in profile views. */
+  armSwing: number;
   /** +squash flattens, -squash stretches (volume is preserved). */
   squash: number;
   /** Body lean in radians. */
@@ -37,6 +39,7 @@ export const NEUTRAL: Pose = {
   footLy: 0,
   footRx: 0,
   footRy: 0,
+  armSwing: 0,
   squash: 0,
   tilt: 0,
   lookX: 0,
@@ -66,7 +69,40 @@ export type CharacterProps = {
   flip?: boolean;
   opacity?: number;
   scale?: number;
+  /**
+   * Direction the character faces in the world (rad around +y; 0 = toward +z,
+   * π/2 = toward +x). When set, the drawing is chosen from 8 directions
+   * (front, 3/4, side, 3/4 back, back + mirrors) from where the camera is.
+   */
+  heading?: number;
+  /** Force a view (turnaround sheets). */
+  view?: View;
 };
+
+export type View = 'front' | 'q3' | 'side' | 'q3back' | 'back';
+
+/** Per-view multiplier for foot travel in local x (front/back views keep feet from crossing). */
+export const STRIDE_SCALE: Record<View, number> = {front: 0.3, q3: 0.7, side: 1, q3back: 0.7, back: 0.3};
+
+const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+
+/**
+ * Which drawing to use: `rel` is the camera's azimuth around the character
+ * measured from the direction the character faces. Also returns whether to
+ * mirror so the character's front points the right way on screen.
+ */
+export const viewFor = (heading: number, camAzimuth: number): {view: View; flip: boolean} => {
+  const rel = wrap(camAzimuth - heading);
+  const a = Math.abs(rel);
+  const step = Math.PI / 8;
+  const view: View = a < step ? 'front' : a < 3 * step ? 'q3' : a < 5 * step ? 'side' : a < 7 * step ? 'q3back' : 'back';
+  // Screen-x of the facing direction is -sin(rel); drawings face local +x.
+  const flip = -Math.sin(rel) < 0;
+  return {view, flip};
+};
+
+export const ViewContext = React.createContext<View>('front');
+export const useView = () => React.useContext(ViewContext);
 
 /**
  * Places a flat character in the world: feet at `position`, yaw partly
@@ -78,20 +114,33 @@ export const CharacterRoot: React.FC<CharacterProps & {children: React.ReactNode
   billboard = 0.85,
   flip = false,
   scale = 1,
+  heading,
+  view: forcedView,
   children,
 }) => {
   const cam = useCameraState();
   const dx = cam.position.x - position[0];
   const dz = cam.position.z - position[2];
-  const yaw = Math.atan2(dx, dz) * billboard;
+  const az = Math.atan2(dx, dz);
+  let view: View = forcedView ?? 'front';
+  let mirrored = flip;
+  let yaw = az * billboard;
+  if (heading !== undefined) {
+    const v = viewFor(heading, az);
+    view = forcedView ?? v.view;
+    mirrored = v.flip;
+    yaw = az; // the chosen drawing already shows the right angle: face the camera fully
+  }
   const sy = 1 - p.squash;
   const sx = 1 / Math.sqrt(Math.max(0.2, sy));
   return (
-    <group position={position} rotation={[0, yaw, 0]}>
-      <group scale={[sx * scale * (flip ? -1 : 1), sy * scale, scale]}>
-        <group rotation={[0, 0, p.tilt]}>{children}</group>
+    <ViewContext.Provider value={view}>
+      <group position={position} rotation={[0, yaw, 0]}>
+        <group scale={[sx * scale * (mirrored ? -1 : 1), sy * scale, scale]}>
+          <group rotation={[0, 0, p.tilt]}>{children}</group>
+        </group>
       </group>
-    </group>
+    </ViewContext.Provider>
   );
 };
 
