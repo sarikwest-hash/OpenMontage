@@ -73,6 +73,11 @@ export type WalkSpec = {
   strideAngle?: number;
   /** Seconds to accelerate / decelerate. */
   ease?: number;
+  /** Peak foot lift as a fraction of leg length. */
+  liftRatio?: number;
+  /** Half the distance between the hips (m). Front-facing cut-outs keep each foot
+   * on its own side so the legs never cross; the stride is drawn as lift + a short slide. */
+  hipHalfWidth?: number;
 };
 
 /**
@@ -103,17 +108,47 @@ export const walkAt = (t: number, w: WalkSpec): {distance: number; speed: number
     speedFactor = r / e;
   }
   if (t <= w.start || t >= w.end) speedFactor = 0;
-  const stepLength = 2 * w.legLength * Math.sin(theta);
-  const phase = (Math.PI * distance) / stepLength; // one step = half a cycle
-  const amp = theta * Math.min(1, speedFactor * 1.5);
-  const swing = Math.sin(phase);
-  const legA = amp * swing;
-  // Inverted pendulum: hip height = L cos(leg angle), so it peaks when the leg is vertical.
-  const bob = w.legLength * (Math.cos(legA) - Math.cos(amp)) * 1.0;
+  const S = 2 * w.legLength * Math.sin(theta); // step length
+  const lift = (w.liftRatio ?? 0.24) * w.legLength * Math.min(1, speedFactor * 1.5 + 0.2);
+  // Planted-foot stepping: a stance foot stays fixed on the ground while the
+  // hip passes over it (relative offset +S/2 -> -S/2), the other foot swings
+  // forward from -S/2 to +S/2 along a lifted arc. Feet never slide.
+  const footAt = (cycle: number) => {
+    const u = cycle - Math.floor(cycle);
+    if (u < 0.5) return {dx: S / 2 - 2 * S * u, lift: 0, stance: true};
+    const k = (u - 0.5) / 0.5;
+    const e = k * k * (3 - 2 * k);
+    return {dx: -S / 2 + S * e, lift: lift * Math.sin(Math.PI * k), stance: false};
+  };
+  const c = distance / (2 * S);
+  const spread = (w.hipHalfWidth ?? 0.1) * 0.45;
+  const dxScale = Math.min(1, spread / (S / 2));
+  const L0 = footAt(c);
+  const R0 = footAt(c + 0.5);
+  const L = {...L0, dx: L0.dx * dxScale};
+  const R = {...R0, dx: R0.dx * dxScale};
+  const stance = L.stance ? L : R;
+  // Inverted pendulum over the stance foot: hip highest when it is right above the foot.
+  const Lh = w.legLength;
+  const sd = stance.dx / dxScale; // true stride geometry for the pendulum
+  const bob = Math.sqrt(Math.max(0, Lh * Lh - sd * sd)) - Math.sqrt(Math.max(0, Lh * Lh - (S * S) / 4));
+  const sway = Math.sin(2 * Math.PI * c); // weight shifts toward the stance side
+  const moving = Math.min(1, speedFactor * 2);
+  const k = (v: number) => v * moving;
   return {
     distance,
     speed: v * speedFactor,
-    bob,
-    pose: {legL: legA, legR: -legA, armL: 0.15 - legA * 0.8, armR: 0.15 + legA * 0.8, tilt: -0.05 * speedFactor},
+    bob: k(bob),
+    pose: {
+      footLx: k(L.dx),
+      footLy: k(L.lift),
+      footRx: k(R.dx),
+      footRy: k(R.lift),
+      // Arms counter-swing: each arm follows the opposite foot.
+      armL: 0.18 + k(R0.dx / S) * 0.6,
+      armR: 0.18 - k(L0.dx / S) * 0.6,
+      tilt: k(0.035 * sway) - 0.03 * speedFactor,
+      squash: k(-bob * 0.15),
+    },
   };
 };

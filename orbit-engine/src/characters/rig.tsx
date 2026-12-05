@@ -8,6 +8,11 @@ export type Pose = {
   armR: number;
   legL: number;
   legR: number;
+  /** Foot offsets from rest (m): horizontal step offset and lift off the ground. Used by walk cycles. */
+  footLx: number;
+  footLy: number;
+  footRx: number;
+  footRy: number;
   /** +squash flattens, -squash stretches (volume is preserved). */
   squash: number;
   /** Body lean in radians. */
@@ -28,6 +33,10 @@ export const NEUTRAL: Pose = {
   armR: 0.15,
   legL: 0,
   legR: 0,
+  footLx: 0,
+  footLy: 0,
+  footRx: 0,
+  footRy: 0,
   squash: 0,
   tilt: 0,
   lookX: 0,
@@ -113,4 +122,33 @@ export const BlobShadow: React.FC<{position: [number, number, number]; height: n
       <meshBasicMaterial map={texture} transparent opacity={0.5 * k} depthWrite={false} />
     </mesh>
   );
+};
+
+/**
+ * Two-bone-free leg placement: the leg is a straight capsule from the hip to
+ * the ankle, so a lifted foot shortens it (reads as a bent knee in flat style).
+ * Returns the capsule rotation/scale and where to draw the foot.
+ */
+export const placeLeg = (
+  hipX: number,
+  hipY: number,
+  length: number,
+  angle: number,
+  dx: number,
+  lift: number,
+  footOffsetX: number,
+  footBaseY: number,
+) => {
+  const ex = hipX + Math.sin(angle) * length + dx;
+  const ey = hipY - Math.cos(angle) * length + lift;
+  const vx = ex - hipX;
+  const vy = hipY - ey;
+  return {
+    rotation: Math.atan2(vx, vy),
+    scaleY: Math.max(0.55, Math.hypot(vx, vy) / length),
+    footX: ex + footOffsetX,
+    footY: footBaseY + (ey - (hipY - length)),
+    // Toe tips up a little while the foot swings forward.
+    footTilt: lift > 0.005 ? Math.sign(dx || 1) * Math.min(0.35, lift * 4) : 0,
+  };
 };

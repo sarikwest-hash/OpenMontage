@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import {Part} from '../engine/cutout';
-import {CharacterProps, CharacterRoot} from './rig';
+import {CharacterProps, CharacterRoot, placeLeg} from './rig';
 
 export const ORBI_PALETTE = {
   body: '#f3eee2',
@@ -24,14 +24,16 @@ export const Orbi: React.FC<CharacterProps & {palette?: Partial<typeof ORBI_PALE
   const c = {...ORBI_PALETTE, ...props.palette};
   const common = {opacity, ink: c.ink};
   const eyeH = Math.max(0.08, 1 - p.blink);
+  const lL = placeLeg(-0.11, 0.25, 0.17, p.legL, p.footLx, p.footLy, -0.02, 0.05);
+  const lR = placeLeg(0.11, 0.25, 0.17, p.legR, p.footRx, p.footRy, 0.02, 0.05);
   return (
     <CharacterRoot {...props}>
       {/* legs */}
-      <Part {...common} spec={{kind: 'capsule', length: 0.17, r: 0.055}} color={c.limb} position={[-0.11, 0.25, Z(0)]} rotation={p.legL} />
-      <Part {...common} spec={{kind: 'capsule', length: 0.17, r: 0.055}} color={c.limb} position={[0.11, 0.25, Z(0)]} rotation={p.legR} />
+      <Part {...common} spec={{kind: 'capsule', length: 0.17, r: 0.055}} color={c.limb} position={[-0.11, 0.25, Z(0)]} rotation={lL.rotation} scale={[1, lL.scaleY]} />
+      <Part {...common} spec={{kind: 'capsule', length: 0.17, r: 0.055}} color={c.limb} position={[0.11, 0.25, Z(0)]} rotation={lR.rotation} scale={[1, lR.scaleY]} />
       {/* feet */}
-      <Part {...common} spec={{kind: 'ellipse', rx: 0.085, ry: 0.045}} color={c.accent} position={[-0.13 + Math.sin(p.legL) * 0.17, 0.05, Z(1)]} />
-      <Part {...common} spec={{kind: 'ellipse', rx: 0.085, ry: 0.045}} color={c.accent} position={[0.13 + Math.sin(p.legR) * 0.17, 0.05, Z(1)]} />
+      <Part {...common} spec={{kind: 'ellipse', rx: 0.085, ry: 0.045}} color={c.accent} position={[lL.footX, lL.footY, Z(1)]} rotation={lL.footTilt} />
+      <Part {...common} spec={{kind: 'ellipse', rx: 0.085, ry: 0.045}} color={c.accent} position={[lR.footX, lR.footY, Z(1)]} rotation={lR.footTilt} />
       {/* back half of the ring (behind the body) */}
       <Part {...common} spec={{kind: 'arc', r0: 0.4, r1: 0.455, a0: 0, a1: Math.PI}} color={c.ring} position={[0, 0.52, Z(1)]} rotation={-0.22} scale={[1, 0.3]} />
       {/* arms (behind body) */}

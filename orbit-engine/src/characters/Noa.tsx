@@ -4,7 +4,7 @@
  */
 import React from 'react';
 import {Part} from '../engine/cutout';
-import {CharacterProps, CharacterRoot} from './rig';
+import {CharacterProps, CharacterRoot, placeLeg} from './rig';
 
 export const NOA_PALETTE = {
   suit: '#ecebf4',
@@ -24,15 +24,17 @@ export const Noa: React.FC<CharacterProps & {palette?: Partial<typeof NOA_PALETT
   const c = {...NOA_PALETTE, ...props.palette};
   const common = {opacity, ink: c.ink};
   const eyeH = Math.max(0.1, 1 - p.blink);
+  const lL = placeLeg(-0.09, 0.38, 0.26, p.legL, p.footLx, p.footLy, -0.02, 0.06);
+  const lR = placeLeg(0.09, 0.38, 0.26, p.legR, p.footRx, p.footRy, 0.02, 0.06);
   return (
     <CharacterRoot {...props}>
       {/* backpack */}
       <Part {...common} spec={{kind: 'roundRect', w: 0.36, h: 0.42, r: 0.08}} color={c.pack} position={[-0.1, 0.7, Z(0)]} />
       {/* legs + boots */}
-      <Part {...common} spec={{kind: 'capsule', length: 0.26, r: 0.075}} color={c.suit} position={[-0.09, 0.38, Z(1)]} rotation={p.legL} />
-      <Part {...common} spec={{kind: 'capsule', length: 0.26, r: 0.075}} color={c.suit} position={[0.09, 0.38, Z(1)]} rotation={p.legR} />
-      <Part {...common} spec={{kind: 'roundRect', w: 0.19, h: 0.1, r: 0.045}} color={c.boots} position={[-0.11 + Math.sin(p.legL) * 0.26, 0.06, Z(2)]} />
-      <Part {...common} spec={{kind: 'roundRect', w: 0.19, h: 0.1, r: 0.045}} color={c.boots} position={[0.11 + Math.sin(p.legR) * 0.26, 0.06, Z(2)]} />
+      <Part {...common} spec={{kind: 'capsule', length: 0.26, r: 0.075}} color={c.suit} position={[-0.09, 0.38, Z(1)]} rotation={lL.rotation} scale={[1, lL.scaleY]} />
+      <Part {...common} spec={{kind: 'capsule', length: 0.26, r: 0.075}} color={c.suit} position={[0.09, 0.38, Z(1)]} rotation={lR.rotation} scale={[1, lR.scaleY]} />
+      <Part {...common} spec={{kind: 'roundRect', w: 0.19, h: 0.1, r: 0.045}} color={c.boots} position={[lL.footX, lL.footY, Z(2)]} rotation={lL.footTilt} />
+      <Part {...common} spec={{kind: 'roundRect', w: 0.19, h: 0.1, r: 0.045}} color={c.boots} position={[lR.footX, lR.footY, Z(2)]} rotation={lR.footTilt} />
       {/* back arm */}
       <Part {...common} spec={{kind: 'capsule', length: 0.28, r: 0.06}} color={c.suit} position={[-0.22, 0.8, Z(2)]} rotation={-p.armL} />
       {/* torso */}

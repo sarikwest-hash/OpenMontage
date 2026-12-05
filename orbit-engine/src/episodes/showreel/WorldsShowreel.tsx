@@ -58,8 +58,8 @@ const OrbitShot: React.FC = () => {
 const WalkShot: React.FC<{theme: Theme; g: number; label: string; accent: string; length: number}> = ({theme, g, label, accent, length: WALK_S}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
-  const noaWalk: WalkSpec = {start: 0.6, end: WALK_S - 0.4, g, legLength: 0.38};
-  const orbiWalk: WalkSpec = {start: 0.6, end: WALK_S - 0.4, g, legLength: 0.25};
+  const noaWalk: WalkSpec = {start: 0.6, end: WALK_S - 0.4, g, legLength: 0.38, hipHalfWidth: 0.09};
+  const orbiWalk: WalkSpec = {start: 0.6, end: WALK_S - 0.4, g, legLength: 0.25, hipHalfWidth: 0.11};
   const nw = walkAt(t, noaWalk);
   const ow = walkAt(t, orbiWalk);
   const x0 = -1.6;
