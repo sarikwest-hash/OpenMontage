@@ -53,14 +53,14 @@ With a GPU, `REMOTION_GL=angle` is much faster than the default software path.
    attach physics (`jumpAt`, `projectile`, `circularOrbit`, ...).
 4. Register the composition in `src/Root.tsx`.
 
-## Characters
+## Characters (canonical — see docs/characters/STYLE.md)
 
 - `Orbi` — round explorer bot with a planetary ring, visor eye, antenna (~1 m).
 - `Noa` — kid astronaut (~1.25 m).
 
 Both take a `Pose` (arms, legs, squash/stretch, tilt, eye direction, blink,
-antenna wobble, mouth) and optional palette overrides. Designs are drafts and
-easy to restyle in one file each.
+antenna wobble, mouth). The designs and their 8-direction views are approved
+and canonical: reuse them unchanged in every episode.
 
 ## Roadmap
 
