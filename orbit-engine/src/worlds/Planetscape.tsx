@@ -33,6 +33,9 @@ export type Theme = {
   craters?: boolean;
   /** Terrain roughness multiplier. */
   relief: number;
+  /** Sun direction (scene position on the sky dome) and halo colour. */
+  sunPos?: [number, number, number];
+  sunHalo?: string;
 };
 
 export const MARS: Theme = {
@@ -99,6 +102,28 @@ export const MOON: Theme = {
   relief: 0.8,
 };
 
+/**
+ * Mars at sunset. Fine dust scatters red light away and lets blue through
+ * near the Sun, so Martian sunsets glow blue (seen by Spirit, Curiosity, Perseverance).
+ */
+export const MARS_SUNSET: Theme = {
+  ...MARS,
+  skyTop: '#2a1c22',
+  skyHorizon: '#8a5a4a',
+  haze: '#6e4a44',
+  fogFar: 200,
+  ground: '#7a3a26',
+  groundLight: '#94492e',
+  groundDark: '#4e2218',
+  rock: '#5a2a1c',
+  far: ['#6a4a52', '#5a3a3e', '#4a2c2c'],
+  light: '#a9c8ff',
+  ambient: 0.75,
+  sunSize: 7,
+  sunPos: [50, 105, -620],
+  sunHalo: '#6fa8ff',
+};
+
 /** Kept for older episodes. */
 export const MARS_COLORS = MARS;
 
@@ -148,15 +173,19 @@ const Sky: React.FC<{theme: Theme}> = ({theme}) => {
   );
 };
 
-const Sun: React.FC<{size: number}> = ({size}) => (
-  <group position={[-260, 230, -620]}>
+const Sun: React.FC<{size: number; pos?: [number, number, number]; halo?: string}> = ({size, pos = [-260, 230, -620], halo = '#ffe2b8'}) => (
+  <group position={pos}>
     <mesh>
       <circleGeometry args={[size, 48]} />
       <meshBasicMaterial color="#fff6e0" fog={false} />
     </mesh>
     <mesh position={[0, 0, -1]}>
       <circleGeometry args={[size * 3.3, 48]} />
-      <meshBasicMaterial color="#ffe2b8" transparent opacity={0.35} fog={false} />
+      <meshBasicMaterial color={halo} transparent opacity={0.35} fog={false} />
+    </mesh>
+    <mesh position={[0, 0, -2]}>
+      <circleGeometry args={[size * 12, 64]} />
+      <meshBasicMaterial color={halo} transparent opacity={0.22} fog={false} />
     </mesh>
   </group>
 );
@@ -390,16 +419,17 @@ export const Stars: React.FC<{count?: number; radius?: number}> = ({count = 2500
   );
 };
 
-export const Planetscape: React.FC<{theme: Theme}> = ({theme}) => (
+/** Fog override for weather (e.g. an approaching dust storm): [colour, near, far]. */
+export const Planetscape: React.FC<{theme: Theme; fog?: [string, number, number]}> = ({theme, fog}) => (
   <>
     <color attach="background" args={[theme.skyHorizon]} />
-    <fog attach="fog" args={[theme.haze, 25, theme.fogFar]} />
+    <fog attach="fog" args={fog ?? [theme.haze, 25, theme.fogFar]} />
     <ambientLight intensity={theme.ambient} color={theme.stars ? '#ffffff' : '#ffe6d6'} />
     <hemisphereLight args={[theme.skyHorizon, theme.groundDark, 0.6]} />
     <directionalLight position={[-30, 40, 25]} intensity={2.2} color={theme.light} />
     <Sky theme={theme} />
     {theme.stars ? <Stars /> : null}
-    <Sun size={theme.sunSize} />
+    <Sun size={theme.sunSize} pos={theme.sunPos} halo={theme.sunHalo} />
     {theme.clouds ? <Clouds /> : null}
     <Ridge z={-480} color={theme.far[0]} height={95} seed={1.7} width={2200} y={-10} />
     <Ridge z={-300} color={theme.far[1]} height={55} seed={4.2} width={1500} y={-8} />

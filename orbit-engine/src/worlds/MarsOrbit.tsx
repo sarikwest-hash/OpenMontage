@@ -67,7 +67,7 @@ const useMarsTexture = () =>
 /** Lumpy potato moon (Phobos/Deimos are not round), toon shaded. */
 const Moonlet: React.FC<{radius: number; seed: number}> = ({radius, seed}) => {
   const geo = useMemo(() => {
-    const g = new THREE.IcosahedronGeometry(1, 2);
+    const g = new THREE.IcosahedronGeometry(1, 4);
     const pos = g.attributes.position as THREE.BufferAttribute;
     const rnd = mulberry32(seed);
     const k = [1.3 + rnd() * 0.2, 1.0, 0.85];

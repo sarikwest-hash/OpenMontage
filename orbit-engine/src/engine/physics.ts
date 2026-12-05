@@ -90,3 +90,27 @@ export const walkingSpeed = (g: number, legLength: number, froude = 0.25) => Mat
 
 /** Highest walking speed before the stance leg can no longer hold you down (Fr = 1). */
 export const maxWalkSpeed = (g: number, legLength: number) => Math.sqrt(g * legLength);
+
+/**
+ * Drop from rest at height h0 with restitution e (fraction of speed kept per
+ * impact). Exact piecewise-parabolic solution; returns height, velocity and
+ * the time of the latest impact (for squash, dust and camera shake).
+ */
+export const bouncingDrop = (t: number, h0: number, g: number, e: number, maxBounces = 8) => {
+  if (t < 0) return {y: h0, vy: 0, lastImpact: -Infinity, impactSpeed: 0, bounce: -1};
+  let t0 = Math.sqrt((2 * h0) / g); // first impact
+  if (t < t0) return {y: h0 - 0.5 * g * t * t, vy: -g * t, lastImpact: -Infinity, impactSpeed: 0, bounce: -1};
+  let v = g * t0 * e; // take-off speed after the first impact
+  let impactSpeed = g * t0;
+  for (let b = 0; b < maxBounces; b++) {
+    const T = (2 * v) / g;
+    if (t < t0 + T || b === maxBounces - 1) {
+      const s = Math.min(t - t0, T);
+      return {y: Math.max(0, v * s - 0.5 * g * s * s), vy: v - g * s, lastImpact: t0, impactSpeed, bounce: b};
+    }
+    t0 += T;
+    impactSpeed = v;
+    v *= e;
+  }
+  return {y: 0, vy: 0, lastImpact: t0, impactSpeed, bounce: maxBounces};
+};

@@ -87,7 +87,7 @@ def main() -> None:
             "words": word_timings(line["text"], dur),
         })
         print(f"{line['id']:>10}  {t:6.2f}s  +{dur:5.2f}s  {voice}")
-        t += dur + gap
+        t += dur + gap + float(line.get("pause_after", 0))
 
     result = {"episode": episode, "total": round(t + float(script.get("end_pad_seconds", 1.5)), 3), "lines": lines}
     out_file = ep_dir / f"voice{suffix}.generated.json"

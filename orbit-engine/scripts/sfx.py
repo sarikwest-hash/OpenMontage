@@ -94,7 +94,59 @@ def pad(seconds: float = 30) -> np.ndarray:
     return fade(y, 3.0, 3.0)
 
 
+def braam(seconds: float = 2.2) -> np.ndarray:
+    """Trailer 'braam': detuned low saws through a closing low-pass."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    y = np.zeros(n)
+    for f in (55.0, 55.6, 82.4, 110.3):
+        y += 2 * ((t * f) % 1.0) - 1
+    env = np.minimum(1, t / 0.03) * np.exp(-t * 1.6)
+    cutoff = 200 + 1800 * np.exp(-t * 2.5)
+    return one_pole_lowpass(one_pole_lowpass(y * env, cutoff), cutoff)
+
+
+def boom(seconds: float = 1.6) -> np.ndarray:
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    f = 30 + 90 * np.exp(-t * 7)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3.2)
+    crack = one_pole_lowpass(rng.standard_normal(n), 3000) * np.exp(-t * 18) * 0.6
+    return body + crack
+
+
+def riser(seconds: float = 3.0) -> np.ndarray:
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    k = t / seconds
+    noise = one_pole_lowpass(rng.standard_normal(n), 300 + 5000 * k ** 2)
+    tone = np.sin(2 * np.pi * np.cumsum(200 + 900 * k ** 2) / SR) * 0.3
+    return (noise + tone) * k ** 2
+
+
+def pulse(seconds: float = 32, bpm: float = 96) -> np.ndarray:
+    """Tense trailer bed: heartbeat kick on the beat, ticking hat on offbeats, low drone."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    beat = 60 / bpm
+    y = 0.25 * np.sin(2 * np.pi * 55 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * t / 8))
+    for b in np.arange(0, seconds, beat):
+        i = int(b * SR)
+        m = min(n - i, int(0.35 * SR))
+        tt = np.arange(m) / SR
+        y[i:i + m] += np.sin(2 * np.pi * (45 + 60 * np.exp(-tt * 25)) * tt) * np.exp(-tt * 9)
+        j = int((b + beat / 2) * SR)
+        if j < n:
+            mm = min(n - j, int(0.05 * SR))
+            y[j:j + mm] += rng.standard_normal(mm) * np.exp(-np.arange(mm) / SR * 80) * 0.15
+    return fade(y, 0.5, 1.5)
+
+
 if __name__ == "__main__":
+    save("braam.wav", braam())
+    save("boom.wav", boom())
+    save("riser.wav", riser())
+    save("pulse.wav", pulse())
     save("mars_wind.wav", wind())
     save("whoosh.wav", whoosh())
     save("thump.wav", thump())
