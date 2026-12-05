@@ -6,8 +6,9 @@
   "scripts": {
     "studio": "npx remotion studio src/index.ts",
     "voice": "python3 scripts/voice.py",
-    "render:sample": "npx remotion render src/index.ts MarsJumpSample out/mars-jump-sample.mp4 --gl=angle",
-    "still": "npx remotion still src/index.ts MarsJumpSample out/still.png --gl=angle",
+    "render:sample": "npx remotion render src/index.ts MarsJumpSample out/mars-jump-sample.mp4",
+    "render:short": "npx remotion render src/index.ts MarsJumpShort out/mars-jump-short.mp4",
+    "still": "npx remotion still src/index.ts MarsJumpSample out/still.png",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

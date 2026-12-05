@@ -8,7 +8,8 @@ Writes  public/<episode>/voice/<line-id>.wav
 Voices: Piper .onnx models in ~/.piper/models (or $PIPER_MODELS). Download, e.g.:
   curl -L https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-ryan-high.tar.gz \
     | tar xz -C ~/.piper/models
-Usage:  python3 scripts/voice.py mars_jump
+Usage:  python3 scripts/voice.py mars_jump          # script.json       -> voice.generated.json
+        python3 scripts/voice.py mars_jump short    # script.short.json -> voice.short.generated.json
 """
 from __future__ import annotations
 
@@ -53,9 +54,12 @@ def word_timings(text: str, duration: float, lead: float = 0.08, tail: float = 0
 
 def main() -> None:
     episode = sys.argv[1] if len(sys.argv) > 1 else "mars_jump"
+    variant = sys.argv[2] if len(sys.argv) > 2 else ""
+    suffix = f".{variant}" if variant else ""
     ep_dir = ROOT / "src" / "episodes" / episode
-    script = json.loads((ep_dir / "script.json").read_text())
-    out_dir = ROOT / "public" / episode / "voice"
+    script = json.loads((ep_dir / f"script{suffix}.json").read_text())
+    voice_dir = f"voice_{variant}" if variant else "voice"
+    out_dir = ROOT / "public" / episode / voice_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
     voices = script.get("voices", {})
@@ -77,7 +81,7 @@ def main() -> None:
             "id": line["id"],
             "speaker": line.get("speaker", "narrator"),
             "text": line["text"],
-            "file": f"{episode}/voice/{line['id']}.wav",
+            "file": f"{episode}/{voice_dir}/{line['id']}.wav",
             "start": round(t, 3),
             "duration": round(dur, 3),
             "words": word_timings(line["text"], dur),
@@ -86,8 +90,9 @@ def main() -> None:
         t += dur + gap
 
     result = {"episode": episode, "total": round(t + float(script.get("end_pad_seconds", 1.5)), 3), "lines": lines}
-    (ep_dir / "voice.generated.json").write_text(json.dumps(result, indent=2))
-    print(f"total {result['total']}s -> {ep_dir / 'voice.generated.json'}")
+    out_file = ep_dir / f"voice{suffix}.generated.json"
+    out_file.write_text(json.dumps(result, indent=2))
+    print(f"total {result['total']}s -> {out_file}")
 
 
 if __name__ == "__main__":
