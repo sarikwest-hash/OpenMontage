@@ -1,5 +1,5 @@
 /** Character motion built on the physics module: anticipation → ballistic flight → damped landing. */
-import {airTime, dampedSpring, verticalJump} from './physics';
+import {airTime, dampedSpring, verticalJump, walkingSpeed} from './physics';
 import type {Pose} from '../characters/rig';
 
 export type JumpSpec = {
@@ -57,5 +57,63 @@ export const jumpAt = (t: number, j: JumpSpec): {y: number; vy: number; pose: Pa
     phase: 'landed',
     tPhys: tp,
     pose: {squash: ring, armL: 0.15 + ring * 2, armR: 0.15 + ring * 2, wobble: -ring * 1.8, mouth: 0.6},
+  };
+};
+
+export type WalkSpec = {
+  /** Video time when walking starts / stops. */
+  start: number;
+  end: number;
+  g: number;
+  /** Hip height (m) — the pendulum length. */
+  legLength: number;
+  /** Froude number of the gait (0.25 relaxed walk, 0.5 brisk). */
+  froude?: number;
+  /** Half the angle between the legs at heel-strike (rad). */
+  strideAngle?: number;
+  /** Seconds to accelerate / decelerate. */
+  ease?: number;
+};
+
+/**
+ * Walk cycle from the inverted-pendulum model: speed from the Froude number,
+ * step length from leg geometry, hip bob from the pendulum arc (hip is highest
+ * at mid-stance), arms counter-swing. Returns distance walked and pose offsets.
+ */
+export const walkAt = (t: number, w: WalkSpec): {distance: number; speed: number; bob: number; pose: Partial<Pose>} => {
+  const fr = w.froude ?? 0.25;
+  const theta = w.strideAngle ?? 0.38;
+  const ease = w.ease ?? 0.4;
+  const v = walkingSpeed(w.g, w.legLength, fr);
+  // Speed profile: linear ramps at both ends; distance is its exact integral.
+  const tt = Math.min(Math.max(t, w.start), w.end) - w.start;
+  const T = w.end - w.start;
+  const e = Math.min(ease, T / 2);
+  let distance: number;
+  let speedFactor: number;
+  if (tt < e) {
+    distance = (v * tt * tt) / (2 * e);
+    speedFactor = tt / e;
+  } else if (tt < T - e) {
+    distance = (v * e) / 2 + v * (tt - e);
+    speedFactor = 1;
+  } else {
+    const r = T - tt;
+    distance = v * (T - e) - (v * r * r) / (2 * e);
+    speedFactor = r / e;
+  }
+  if (t <= w.start || t >= w.end) speedFactor = 0;
+  const stepLength = 2 * w.legLength * Math.sin(theta);
+  const phase = (Math.PI * distance) / stepLength; // one step = half a cycle
+  const amp = theta * Math.min(1, speedFactor * 1.5);
+  const swing = Math.sin(phase);
+  const legA = amp * swing;
+  // Inverted pendulum: hip height = L cos(leg angle), so it peaks when the leg is vertical.
+  const bob = w.legLength * (Math.cos(legA) - Math.cos(amp)) * 1.0;
+  return {
+    distance,
+    speed: v * speedFactor,
+    bob,
+    pose: {legL: legA, legR: -legA, armL: 0.15 - legA * 0.8, armR: 0.15 + legA * 0.8, tilt: -0.05 * speedFactor},
   };
 };

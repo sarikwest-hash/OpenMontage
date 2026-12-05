@@ -80,3 +80,13 @@ export const circularOrbit = (t: number, radius: number, period: number, phase =
   const th = phase + (2 * Math.PI * t) / period;
   return {x: radius * Math.cos(th), z: radius * Math.sin(th), angle: th};
 };
+
+/**
+ * Walking as an inverted pendulum. Animals and people pick a walking speed at
+ * roughly the same Froude number Fr = v^2 / (g L) ≈ 0.25 and switch to running
+ * (or Moon-style loping) near Fr ≈ 0.5. So lower gravity = slower natural walk.
+ */
+export const walkingSpeed = (g: number, legLength: number, froude = 0.25) => Math.sqrt(froude * g * legLength);
+
+/** Highest walking speed before the stance leg can no longer hold you down (Fr = 1). */
+export const maxWalkSpeed = (g: number, legLength: number) => Math.sqrt(g * legLength);

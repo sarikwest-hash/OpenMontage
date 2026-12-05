@@ -8,9 +8,9 @@ generation, no GPU required.
 | Layer | How it's made | Where |
 |---|---|---|
 | Characters | Vector shapes (circles, capsules, arcs) as flat "paper cut-outs" with ink outlines + cel-shading shader | `src/characters/`, `src/engine/cutout.tsx` |
-| World | Toon-shaded 3D terrain + rocks, painted 2D ridge layers at different depths (real parallax), sky shader, wind-blown dust | `src/worlds/` |
+| Worlds | `Planetscape` themes MARS / EARTH / MOON (toon terrain, painted ridge layers with real parallax, sky, rocks, cut-out trees and clouds, craters, dust); `MarsOrbit` (Mars with Phobos and Deimos on real orbital periods, procedural map, atmosphere rim) | `src/worlds/` |
 | Camera | Catmull-Rom spline through keyframes, quintic easing, subtle operator drift | `src/engine/camera.tsx` |
-| Physics | Closed-form: `h = v²/2g`, `T = 2v/g`, projectile, damped spring, Kepler | `src/engine/physics.ts`, `src/engine/motion.ts` |
+| Physics | Closed-form: `h = v²/2g`, `T = 2v/g`, projectile, damped spring, Kepler, walking speed from the Froude number `v = √(Fr·g·L)` with an inverted-pendulum walk cycle | `src/engine/physics.ts`, `src/engine/motion.ts` |
 | Voice | Piper TTS, offline | `scripts/voice.py` |
 | Captions | Karaoke word highlight from estimated word timings | `src/engine/overlay.tsx` |
 | Sound | Wind, whoosh, thump, ambient pad synthesised with numpy; SFX placed at physics events (take-off / landing frames) | `scripts/sfx.py` |
@@ -36,6 +36,8 @@ python3 scripts/sfx.py               # procedural sound effects -> public/sfx
 python3 scripts/voice.py mars_jump   # narration + timings -> voice.generated.json
 npm run studio                       # live preview in the browser
 npm run render:sample                # -> out/mars-jump-sample.mp4
+npm run render:short                 # 9:16 Short (needs: python3 scripts/voice.py mars_jump short)
+npx remotion render src/index.ts WorldsShowreel out/worlds-showreel.mp4
 ```
 
 On a machine without a usable Chrome, point Remotion at one:
@@ -62,8 +64,7 @@ easy to restyle in one file each.
 
 ## Roadmap
 
-- More worlds (Earth, Moon, space/orbit, Saturn rings) and walk cycles.
-- Vertical 9:16 Shorts composition with its own camera framing.
+- Saturn, giant-star and supernova worlds.
 - Rigid-body "What If" simulations (Rapier, deterministic stepping).
 - Painterly test look: cel-shading + Kuwahara post-process shader.
 

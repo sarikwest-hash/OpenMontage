@@ -14,7 +14,7 @@ import {Part} from '../../engine/cutout';
 import {BlobShadow, blinkAt, breathe, pose} from '../../characters/rig';
 import {Orbi} from '../../characters/Orbi';
 import {Noa} from '../../characters/Noa';
-import {MarsWorld, terrainHeight} from '../../worlds/MarsWorld';
+import {MarsWorld, terrainHeight} from '../../worlds/Planetscape';
 
 export type VoiceData = {total: number; lines: VoiceLine[]};
 
